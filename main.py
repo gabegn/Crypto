@@ -204,7 +204,10 @@ def display_messages(db, session, sent=False):
 # --- Menus ---
 
 def new_password(prompt):
-    """Ask twice for a new password. Returns None if it is not accepted."""
+    """
+    Ask twice for a new password. Returns None if it is not accepted.
+    Use of getpass unix command ensures password is not seen as it is typed.
+    """
     password = getpass(f"{prompt} (min {MIN_PASSWORD} characters): ")
     if len(password) < MIN_PASSWORD:
         print("Too short.")
