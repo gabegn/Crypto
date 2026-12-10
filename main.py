@@ -1,4 +1,36 @@
+import base64
+import json
+import secrets
+from pathlib import Path
 
+
+# JSON files are stored in the same folder as this Python script.
+TEXT_FILE = Path(__file__).resolve().parent / "text_variables.json"
+BYTE_FILE = Path(__file__).resolve().parent / "byte_variables.json"
+
+
+def show_menu():
+    print("\n================ MENU ================")
+    print("1) Enter text")
+    print("2) Create random bytes")
+    print("3) Encode variables (Text <-> Bytes)")
+    print("4) Save user text to JSON")
+    print("5) Save byte sequences to JSON")
+    print("6) Read JSON files")
+    print("0) Exit")
+    print("======================================")
+
+
+def enter_text(text_list):
+    user_text = input("Enter a word or a sentence: ")
+
+    if not user_text.isascii() and user_text != "":
+        print("[-] Please enter ASCII characters only.")
+        return
+
+    text_list.append(user_text)
+    print(f"[+] Stored user text: {user_text!r}")
+    
 
 def create_random_bytes(byte_list):
     random_bytes = secrets.token_bytes(16)
@@ -110,3 +142,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
